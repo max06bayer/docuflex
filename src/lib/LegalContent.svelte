@@ -1,6 +1,6 @@
 <div class="legal-intro" id="top" data-legal-section="top">
   <p>Docuflex is a free, open-source PDF editor and a personal, non-commercial project by Maximilian Bayer. It has no Docuflex accounts, subscriptions or advertising.</p>
-  <p><strong>Beta software. Keep an untouched original and check every important export.</strong> Local desktop tools run on your computer. Website tools and cloud AI have different data flows, explained below.</p>
+  <p><strong>Keep an untouched original and check every important export.</strong> Local desktop tools run on your computer. Website tools and cloud AI have different data flows, explained below.</p>
   <p class="updated">Last updated: November 1, 2026</p>
 </div>
 
@@ -49,15 +49,15 @@
 </section>
 
 <section id="terms" data-legal-section="terms">
-  <h3>Beta: protect your originals</h3>
-  <p>Docuflex is experimental beta software. Editing, OCR, conversion, translation, AI generation, repair and export can lose or change content, formatting, fonts, forms, annotations, metadata or signatures. A successful operation does not prove that the resulting PDF is complete, correct or suitable for its intended purpose.</p>
+  <h3>Protect your originals</h3>
+  <p>Editing, OCR, conversion, translation, AI generation, repair and export can lose or change content, formatting, fonts, forms, annotations, metadata or signatures. A successful operation does not prove that the resulting PDF is complete, correct or suitable for its intended purpose.</p>
   <p><strong>Keep a separate backup, work on copies, and inspect the exported file before replacing an original or relying on it.</strong> Check important text, calculations, page order, signatures and accessibility in a separate viewer where appropriate. AI can invent content or make incorrect tool calls. No accuracy, availability, compatibility, recovery or security outcome is guaranteed.</p>
   <p>A drawn or inserted signature is not automatically a qualified electronic signature or proof of identity. Password protection and visual covering of content do not guarantee irreversible redaction or compliance with a particular security standard. Verify that sensitive content is actually removed. You are responsible for having permission and a lawful basis to process documents and send other people’s data to services you choose.</p>
 </section>
 
 <section>
   <h3>Warranty and liability</h3>
-  <p>To the extent permitted by applicable law, Docuflex is provided free of charge “as is” and “as available,” without a contractual guarantee of fitness for a particular purpose or error-free operation. You bear the ordinary risks of using beta software and should take the backup and verification precautions above. There is no commitment to provide support, updates or continuous hosting.</p>
+  <p>To the extent permitted by applicable law, Docuflex is provided free of charge “as is” and “as available,” without a contractual guarantee of fitness for a particular purpose or error-free operation. You bear the ordinary risks of using such software and should take the backup and verification precautions above. There is no commitment to provide support, updates or continuous hosting.</p>
   <p>Liability is excluded only to the extent legally permitted. This does not exclude or limit liability for intent or gross negligence, injury to life, body or health, fraudulent concealment, an expressly assumed guarantee, applicable product-liability claims, or other liability that cannot lawfully be excluded. If liability for a slightly negligent breach of an essential contractual obligation applies, it is limited, where permitted, to foreseeable damage typical of the arrangement. Mandatory consumer, data-protection and other statutory rights remain unaffected.</p>
 </section>
 
