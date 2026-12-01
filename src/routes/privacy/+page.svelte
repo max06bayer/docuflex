@@ -3,7 +3,7 @@
 </script>
 <svelte:head>
   <title>Legal &amp; Privacy — Docuflex</title>
-  <meta name="description" content="Docuflex privacy notice, beta terms, open-source license and project contact." />
+  <meta name="description" content="Docuflex privacy notice, terms, open-source license and project contact." />
 </svelte:head>
 <main>
   <header><a data-sveltekit-reload href="/">← Docuflex</a><h1>Legal &amp; Privacy</h1></header>
