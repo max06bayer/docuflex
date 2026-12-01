@@ -3,6 +3,7 @@ import { prepareStoreNativeBackend, prepareStoreTexBundle } from './prepare-app-
 import { prepareOllamaRuntime } from './prepare-ollama.mjs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
+import { findForbidden, scrubStoreText } from './app-store-scrub.mjs';
 import { access, cp, mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
@@ -424,6 +425,12 @@ async function main() {
   await generateIcons();
   await writeRuntimeManifest();
   await writeDesktopShell();
+  if (profile.store) {
+    const edited = await scrubStoreText(resourcesRoot);
+    console.log(`Store text cleanup: edited ${edited.length} files.`);
+    const left = findForbidden(resourcesRoot);
+    if (left.length) throw new Error(`App Review would reject these Store resources:\n${left.join('\n')}`);
+  }
 }
 
 await main();

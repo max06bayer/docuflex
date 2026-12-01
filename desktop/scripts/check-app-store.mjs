@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {distributionProfile,desktopRoot} from './distribution.mjs';
 import {sha256File} from './file-hash.mjs';
 import {nativeBackendFingerprint} from './build-native-pdf.mjs';
+import {findForbidden} from './app-store-scrub.mjs';
 async function exists(path){try{await access(path);return true;}catch{return false;}}
 export async function inspectStoreResources(resources){
  const issues=[];
@@ -26,6 +27,7 @@ export async function inspectStoreResources(resources){
  else if(await sha256File(zip)!=='eab6e0f384907a63634cab1b1050b99e1c1acac5fb592a7ef27bad110022073c')problem('tex','Offline TeX bundle checksum mismatch.');
  async function visit(directory){for(const e of await readdir(directory,{withFileTypes:true})){if(e.isSymbolicLink())continue;const p=join(directory,e.name);if(e.isDirectory()){if(/\.appex$/i.test(e.name)){problem('extension','App extensions must not be nested in the Store resources: '+p.slice(resources.length+1));continue;}await visit(p);}else if(/^_tkinter\..*\.so$/.test(e.name))problem('private-api','Tk references non-public Tcl APIs: '+p.slice(resources.length+1));else if(/\.(dylib|so)$/.test(e.name)&&execFileSync('otool',['-L',p],{encoding:'utf8'}).includes('/PrivateFrameworks/'))problem('private-api','This library links a private Apple framework: '+p.slice(resources.length+1));else if(/\.(jar|class)$/i.test(e.name))problem('java-bytecode','Java bytecode is not part of the Store package: '+p.slice(resources.length+1));}}
  await visit(resources);
+ for(const file of findForbidden(resources))problem('review-text','Contains a link to an embargoed-country host or the itms-services scheme: '+file.slice(resources.length+1));
  return issues;
 }
 export function assertStoreSigning(env=process.env){
