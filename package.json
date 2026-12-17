@@ -27,7 +27,7 @@
     "@types/three": "^0.186.0",
     "svelte": "^5.57.3",
     "svelte-check": "^4.7.7",
-    "vite": "^8.3.5",
+    "vite": "^8.4.4",
     "typescript": "^6.0.0"
   },
   "dependencies": {
